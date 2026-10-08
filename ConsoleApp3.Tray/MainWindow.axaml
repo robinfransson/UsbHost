@@ -1,0 +1,53 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:ConsoleApp3.Tray"
+        x:Class="ConsoleApp3.Tray.MainWindow"
+        Title="USB Device Logger"
+        Icon="/Assets/tray.png"
+        Width="760" Height="540" MinWidth="520" MinHeight="360"
+        WindowStartupLocation="CenterScreen">
+
+    <DockPanel Margin="16">
+        <TextBlock x:Name="StatusText" DockPanel.Dock="Top" Margin="0,0,0,12"
+                   FontSize="16" FontWeight="SemiBold" Text="Connecting to service..." />
+
+        <TextBlock x:Name="MessageText" DockPanel.Dock="Bottom" Margin="0,12,0,0"
+                   Opacity="0.75" TextWrapping="Wrap" />
+
+        <TabControl>
+            <TabItem Header="Devices">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" Margin="0,12,0,0">
+                        <Button x:Name="DisableButton" Content="Disable" Click="OnDisableClicked" />
+                        <Button x:Name="EnableButton" Content="Enable" Click="OnEnableClicked" />
+                        <Button Content="Refresh" Click="OnRefreshClicked" />
+                    </StackPanel>
+
+                    <ListBox x:Name="DevicesList">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="local:DeviceItem">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Name}" />
+                                        <TextBlock Text="{Binding Details}" FontSize="11" Opacity="0.6" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="1" Text="DISABLED" Foreground="OrangeRed"
+                                               FontWeight="SemiBold" VerticalAlignment="Center"
+                                               IsVisible="{Binding IsDisabled}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="Live events">
+                <ListBox x:Name="EventsList" />
+            </TabItem>
+
+            <TabItem Header="History">
+                <ListBox x:Name="HistoryList" />
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

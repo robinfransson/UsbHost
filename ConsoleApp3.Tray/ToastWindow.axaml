@@ -1,0 +1,21 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ConsoleApp3.Tray.ToastWindow"
+        Width="340"
+        SizeToContent="Height"
+        CanResize="False"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        Topmost="True"
+        WindowDecorations="None"
+        Background="Transparent"
+        TransparencyLevelHint="Transparent">
+
+    <Border Margin="8" Padding="14" CornerRadius="8" BorderThickness="1"
+            Background="#F2202124" BorderBrush="#55FFFFFF">
+        <StackPanel Spacing="4">
+            <TextBlock x:Name="TitleText" FontWeight="SemiBold" Foreground="White" />
+            <TextBlock x:Name="BodyText" Foreground="#DDFFFFFF" TextWrapping="Wrap" />
+        </StackPanel>
+    </Border>
+</Window>
