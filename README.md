@@ -123,9 +123,29 @@ Get-Content C:\UsbLogger\usb-log.txt -Wait -Tail 20
 | `UsbCli.cs` | CLI client, interactive menu, tab completion and UAC relaunch. |
 | `UsbAction.cs` | One recorded enable/disable action. |
 | `UsbActionHistory.cs` | Persists the recent enable/disable actions. |
+| `ConsoleApp3.Tray/` | The Avalonia tray app: `App.axaml` (tray icon), `MainWindow.axaml`, `ToastWindow.axaml`, `UsbPipeClient.cs` (pipe client), `ElevatedCli.cs` (UAC relaunch). |
 
 Device access sits behind `IUsbDeviceProvider`, so another platform means adding an implementation and
 returning it from `IUsbDeviceProvider.Create()`.
+
+## Tray app
+
+`ConsoleApp3.Tray` is an Avalonia (XAML) app that lives in the notification area and talks to the service over
+the same pipe. A service cannot show a tray icon itself because it has no desktop, so this runs in your session.
+
+```
+dotnet run --project ConsoleApp3.Tray
+```
+
+- Click the icon (or right-click, Open) for the window: **Devices** (enable/disable the selected one),
+  **Live events** and **History**. Closing the window only hides it; right-click, Exit quits.
+- A small toast appears when devices connect or disconnect. One plug-in produces several events (hub, composite
+  device, interfaces), so they are batched into a single toast.
+- The tooltip shows the device count, or "service not running". It reconnects by itself when the service restarts.
+- Enabling/disabling needs administrator rights. When the tray app is not elevated it asks Windows for the UAC
+  prompt and runs `ConsoleApp3.exe cli enable|disable` elevated. It looks for that exe next to the tray app,
+  then in `C:\UsbLogger`.
+- Only one tray instance runs at a time.
 
 ## Launch profiles
 
