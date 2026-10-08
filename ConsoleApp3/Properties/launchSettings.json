@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "Service": {
+      "commandName": "Project"
+    },
+    "CLI menu": {
+      "commandName": "Project",
+      "commandLineArgs": "cli"
+    },
+    "CLI list": {
+      "commandName": "Project",
+      "commandLineArgs": "cli list"
+    },
+    "CLI watch": {
+      "commandName": "Project",
+      "commandLineArgs": "cli watch"
+    },
+    "CLI disable": {
+      "commandName": "Project",
+      "commandLineArgs": "cli disable VID_XXXX&PID_XXXX"
+    },
+    "CLI enable": {
+      "commandName": "Project",
+      "commandLineArgs": "cli enable VID_XXXX&PID_XXXX"
+    }
+  }
+}
