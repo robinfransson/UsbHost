@@ -18,11 +18,14 @@ internal enum ServiceState
 internal static class ServiceControl
 {
     private const string ServiceName = "UsbDeviceLogger";
+    private const string NotWindows = "Only supported on Windows.";
     private const string InstallDir = @"C:\UsbLogger";
     private const int ServiceDoesNotExist = 1060;
 
     public static async Task<ServiceState> QueryAsync()
     {
+        if (!OperatingSystem.IsWindows()) return ServiceState.NotInstalled;
+
         var psi = new ProcessStartInfo("sc.exe", ["query", ServiceName])
         {
             RedirectStandardOutput = true,
@@ -69,6 +72,8 @@ internal static class ServiceControl
     /// </summary>
     private static async Task<string?> RunScriptAsync(IEnumerable<string> lines)
     {
+        if (!OperatingSystem.IsWindows()) return NotWindows;
+
         var script = Path.Combine(Path.GetTempPath(), "usb-logger-service.cmd");
         var log = Path.Combine(Path.GetTempPath(), "usb-logger-service.log");
         File.WriteAllLines(script,
@@ -101,6 +106,8 @@ internal static class ServiceControl
 
     private static async Task<(string? Error, int ExitCode)> ElevateAsync(string file, IEnumerable<string> arguments)
     {
+        if (!OperatingSystem.IsWindows()) return (NotWindows, -1);
+
         var psi = new ProcessStartInfo(file, arguments)
         {
             UseShellExecute = true,
