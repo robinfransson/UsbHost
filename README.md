@@ -25,15 +25,9 @@ Leave that running, then use the CLI from a second terminal.
 
 ### As a Windows service
 
-The easiest way is the script, which relaunches itself elevated (UAC prompt) if needed:
-
-```
-.\service.ps1 install              # publish to C:\UsbLogger, register and start (manual start)
-.\service.ps1 install -Start auto  # same, but start at every boot
-.\service.ps1 update               # stop, republish, start again
-.\service.ps1 uninstall            # stop and remove the service (files and logs are kept)
-.\service.ps1 status
-```
+The easiest way is the tray app (below): run `run-tray.cmd`, then use **Install service** and **Start** in its
+window. Installing publishes to `C:\UsbLogger`, registers the service (manual start) and starts it. Uninstalling
+stops and removes it (files and logs are kept). Each action asks for administrator rights through the UAC prompt.
 
 Or by hand, from an administrator prompt:
 
@@ -89,8 +83,8 @@ console when run from a terminal). Turn it on with any one of:
 - the command-line argument `--UsbLogger:FileLogging=true`
 - the environment variable `UsbLogger__FileLogging=true`
 - `{ "UsbLogger": { "FileLogging": true } }` in an `appsettings.json` next to the exe
-- `.\service.ps1 install -FileLogging`, which puts the argument in the service's command line
-  (for an already installed service: `sc.exe config UsbDeviceLogger binPath= "\"C:\UsbLogger\ConsoleApp3.exe\" --UsbLogger:FileLogging=true"`, then restart it)
+- the argument in the installed service's command line
+  (`sc.exe config UsbDeviceLogger binPath= "\"C:\UsbLogger\ConsoleApp3.exe\" --UsbLogger:FileLogging=true"`, then restart it)
 
 `ILogger` output also goes to the Windows Event Log when running as a service, but only Warning and above by default.
 

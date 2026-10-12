@@ -38,6 +38,8 @@ public partial class App : Application
             };
 
             _batchTimer.Tick += (_, _) => FlushPending();
+            _window.Show(); // launcher window on start; closing it still leaves the tray icon
+            _ = _window.RefreshServiceAsync();
             _ = _window.RefreshAsync();
             _ = WatchLoopAsync(_cts.Token);
         }

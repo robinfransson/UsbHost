@@ -72,6 +72,55 @@ public partial class MainWindow : Window
         }
     }
 
+    private ServiceState _serviceState = ServiceState.Changing;
+
+    internal async Task RefreshServiceAsync()
+    {
+        _serviceState = await ServiceControl.QueryAsync();
+        ApplyServiceState();
+    }
+
+    private void ApplyServiceState()
+    {
+        var installed = _serviceState is not ServiceState.NotInstalled;
+        InstallButton.Content = installed ? "Uninstall service" : "Install service";
+        StartStopButton.Content = _serviceState == ServiceState.Running ? "Stop" : "Start";
+        StartStopButton.IsEnabled = _serviceState is ServiceState.Running or ServiceState.Stopped;
+        InstallButton.IsEnabled = _serviceState != ServiceState.Changing;
+        ServiceStateText.Text = _serviceState switch
+        {
+            ServiceState.NotInstalled => "Service not installed",
+            ServiceState.Stopped => "Service stopped",
+            ServiceState.Running => "Service running",
+            _ => "Service changing state...",
+        };
+    }
+
+    private async void OnInstallClicked(object? sender, RoutedEventArgs e) =>
+        await ChangeServiceAsync(_serviceState is ServiceState.NotInstalled
+            ? ("Installing the service (publishes the app, can take a minute)...", ServiceControl.InstallAsync)
+            : ("Removing the service...", ServiceControl.UninstallAsync));
+
+    private async void OnStartStopClicked(object? sender, RoutedEventArgs e) =>
+        await ChangeServiceAsync(_serviceState == ServiceState.Running
+            ? ("Stopping the service...", ServiceControl.StopAsync)
+            : ("Starting the service...", ServiceControl.StartAsync));
+
+    private async Task ChangeServiceAsync((string Message, Func<Task<string?>> Action) change)
+    {
+        InstallButton.IsEnabled = StartStopButton.IsEnabled = false;
+        MessageText.Text = change.Message + " Waiting for the UAC prompt...";
+        try
+        {
+            MessageText.Text = await change.Action() ?? "Done.";
+        }
+        finally
+        {
+            await RefreshServiceAsync();
+            await RefreshAsync();
+        }
+    }
+
     private void SetStatus(string text, string tooltip)
     {
         StatusText.Text = text;

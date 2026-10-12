@@ -8,6 +8,12 @@
         WindowStartupLocation="CenterScreen">
 
     <DockPanel Margin="16">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="0,0,0,12">
+            <Button x:Name="InstallButton" Content="Install service" MinWidth="130" Click="OnInstallClicked" />
+            <Button x:Name="StartStopButton" Content="Start" MinWidth="80" Click="OnStartStopClicked" />
+            <TextBlock x:Name="ServiceStateText" VerticalAlignment="Center" Opacity="0.75" />
+        </StackPanel>
+
         <TextBlock x:Name="StatusText" DockPanel.Dock="Top" Margin="0,0,0,12"
                    FontSize="16" FontWeight="SemiBold" Text="Connecting to service..." />
 
