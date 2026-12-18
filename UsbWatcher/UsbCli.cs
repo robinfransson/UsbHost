@@ -5,7 +5,7 @@ using System.Security.Principal;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace UsbGuard;
+namespace UsbWatcher;
 
 internal static class UsbCli
 {
@@ -49,7 +49,7 @@ internal static class UsbCli
 
         var exe = Environment.ProcessPath!;
         var arguments = new List<string>();
-        // Under `dotnet UsbGuard.dll` the process is dotnet.exe and the dll is the first argument.
+        // Under `dotnet UsbWatcher.dll` the process is dotnet.exe and the dll is the first argument.
         if (Path.GetFileNameWithoutExtension(exe).Equals("dotnet", StringComparison.OrdinalIgnoreCase))
             arguments.Add(Environment.GetCommandLineArgs()[0]);
         arguments.Add("cli");

@@ -1,4 +1,4 @@
 @echo off
 cd /d "%~dp0"
-dotnet run --project UsbGuard.Tray
+dotnet run --project UsbWatcher.Tray
 if errorlevel 1 pause

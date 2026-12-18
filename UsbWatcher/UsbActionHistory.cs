@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace UsbGuard;
+namespace UsbWatcher;
 
 /// <summary>Remembers the most recent enable/disable actions, persisted next to the exe so they survive restarts.</summary>
 internal sealed class UsbActionHistory

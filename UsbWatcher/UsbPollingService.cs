@@ -1,9 +1,9 @@
-﻿using UsbGuard;
+﻿using UsbWatcher;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
-internal sealed class UsbWatcher(ILogger<UsbWatcher> logger, IUsbDeviceProvider usb, UsbState state, IConfiguration configuration)
+internal sealed class UsbPollingService(ILogger<UsbPollingService> logger, IUsbWatcher usb, UsbState state, IConfiguration configuration)
     : BackgroundService
 {
     private static readonly string LogFile = Path.Combine(AppContext.BaseDirectory, "usb-log.txt");

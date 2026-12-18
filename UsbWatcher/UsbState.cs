@@ -1,7 +1,7 @@
 using System.Collections.Concurrent;
 using System.Threading.Channels;
 
-namespace UsbGuard;
+namespace UsbWatcher;
 
 /// <summary>Shared between the watcher (writer) and the pipe server (readers).</summary>
 internal sealed class UsbState

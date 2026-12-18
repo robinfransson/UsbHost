@@ -1,6 +1,6 @@
 using Avalonia;
 
-namespace UsbGuard.Tray;
+namespace UsbWatcher.Tray;
 
 internal static class Program
 {

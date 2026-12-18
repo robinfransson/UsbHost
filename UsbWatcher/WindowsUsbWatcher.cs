@@ -2,10 +2,10 @@ using System.Diagnostics;
 using System.Management;
 using System.Runtime.Versioning;
 
-namespace UsbGuard;
+namespace UsbWatcher;
 
 [SupportedOSPlatform("windows")]
-internal sealed class WindowsUsbDeviceProvider : IUsbDeviceProvider
+internal sealed class WindowsUsbWatcher : IUsbWatcher
 {
     private const uint CmProblemDisabled = 22;
 

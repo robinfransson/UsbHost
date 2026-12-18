@@ -1,4 +1,4 @@
-# UsbGuard (USB Device Logger)
+# UsbWatcher (USB Device Logger)
 
 A small Windows background service that watches the USB devices plugged into the machine, logs every
 connect and disconnect, and lets you inspect, enable and disable devices from a command line or a menu.
@@ -7,18 +7,18 @@ Windows only (.NET 10). Device enumeration uses WMI, so it is not Native AOT com
 
 ## How it works
 
-The same `UsbGuard.exe` plays two roles:
+The same `UsbWatcher.exe` plays two roles:
 
 - **Service**, started with no arguments. It polls the USB devices once a second, logs changes, and serves
   a named pipe (`\\.\pipe\UsbDeviceLogger`).
-- **CLI**, started as `UsbGuard.exe cli ...`. It connects to the running service over that pipe.
+- **CLI**, started as `UsbWatcher.exe cli ...`. It connects to the running service over that pipe.
 
 The pipe is local to the machine. There is no TCP port and nothing is exposed to the network.
 
 ## Run it
 
 ```
-dotnet run --project UsbGuard
+dotnet run --project UsbWatcher
 ```
 
 Leave that running, then use the CLI from a second terminal.
@@ -32,8 +32,8 @@ stops and removes it (files and logs are kept). Each action asks for administrat
 Or by hand, from an administrator prompt:
 
 ```
-dotnet publish UsbGuard -c Release -o C:\UsbLogger
-sc create UsbDeviceLogger binPath= "C:\UsbLogger\UsbGuard.exe" start= demand
+dotnet publish UsbWatcher -c Release -o C:\UsbLogger
+sc create UsbDeviceLogger binPath= "C:\UsbLogger\UsbWatcher.exe" start= demand
 sc start UsbDeviceLogger
 ```
 
@@ -45,12 +45,12 @@ Stop the service before publishing over its folder, or the copy fails because th
 ## CLI
 
 ```
-UsbGuard.exe cli                   open the interactive menu
-UsbGuard.exe cli list              devices currently plugged in
-UsbGuard.exe cli watch             live stream of connect/disconnect events (Ctrl+C to stop)
-UsbGuard.exe cli history           the last 20 enable/disable actions
-UsbGuard.exe cli disable <id>      disable a device (administrator)
-UsbGuard.exe cli enable  <id>      enable a device (administrator)
+UsbWatcher.exe cli                   open the interactive menu
+UsbWatcher.exe cli list              devices currently plugged in
+UsbWatcher.exe cli watch             live stream of connect/disconnect events (Ctrl+C to stop)
+UsbWatcher.exe cli history           the last 20 enable/disable actions
+UsbWatcher.exe cli disable <id>      disable a device (administrator)
+UsbWatcher.exe cli enable  <id>      enable a device (administrator)
 ```
 
 `<id>` can be any unique part of a device id, for example `VID_046D&PID_C33A`. If it matches several devices,
@@ -84,7 +84,7 @@ console when run from a terminal). Turn it on with any one of:
 - the environment variable `UsbLogger__FileLogging=true`
 - `{ "UsbLogger": { "FileLogging": true } }` in an `appsettings.json` next to the exe
 - the argument in the installed service's command line
-  (`sc.exe config UsbDeviceLogger binPath= "\"C:\UsbLogger\UsbGuard.exe\" --UsbLogger:FileLogging=true"`, then restart it)
+  (`sc.exe config UsbDeviceLogger binPath= "\"C:\UsbLogger\UsbWatcher.exe\" --UsbLogger:FileLogging=true"`, then restart it)
 
 `ILogger` output also goes to the Windows Event Log when running as a service, but only Warning and above by default.
 
@@ -108,27 +108,27 @@ Get-Content C:\UsbLogger\usb-log.txt -Wait -Tail 20
 | File | Role |
 |---|---|
 | `Program.cs` | Entry point. `cli` runs the client, anything else starts the host. |
-| `UsbWatcher.cs` | Background service: polls devices, logs changes, updates `UsbState`. |
-| `IUsbDeviceProvider.cs` | Interface for listing and enabling/disabling devices. |
-| `WindowsUsbDeviceProvider.cs` | Windows implementation (WMI for listing, `pnputil` for enable/disable). |
+| `UsbPollingService.cs` | Background service: polls devices, logs changes, updates `UsbState`. |
+| `IUsbWatcher.cs` | Interface for listing and enabling/disabling devices. |
+| `WindowsUsbWatcher.cs` | Windows implementation (WMI for listing, `pnputil` for enable/disable). |
 | `UsbState.cs` | Current devices and live-event subscribers, shared by the watcher and pipe server. |
 | `UsbPipe.cs` | The pipe name constant shared by the server and the CLI. |
 | `UsbPipeServer.cs` | Named-pipe server that answers the CLI commands. |
 | `UsbCli.cs` | CLI client, interactive menu, tab completion and UAC relaunch. |
 | `UsbAction.cs` | One recorded enable/disable action. |
 | `UsbActionHistory.cs` | Persists the recent enable/disable actions. |
-| `UsbGuard.Tray/` | The Avalonia tray app: `App.axaml` (tray icon), `MainWindow.axaml`, `ToastWindow.axaml`, `UsbPipeClient.cs` (pipe client), `ElevatedCli.cs` (UAC relaunch). |
+| `UsbWatcher.Tray/` | The Avalonia tray app: `App.axaml` (tray icon), `MainWindow.axaml`, `ToastWindow.axaml`, `UsbPipeClient.cs` (pipe client), `ElevatedCli.cs` (UAC relaunch). |
 
-Device access sits behind `IUsbDeviceProvider`, so another platform means adding an implementation and
-returning it from `IUsbDeviceProvider.Create()`.
+Device access sits behind `IUsbWatcher`, so another platform means adding an implementation and
+returning it from `IUsbWatcher.Create()`.
 
 ## Tray app
 
-`UsbGuard.Tray` is an Avalonia (XAML) app that lives in the notification area and talks to the service over
+`UsbWatcher.Tray` is an Avalonia (XAML) app that lives in the notification area and talks to the service over
 the same pipe. A service cannot show a tray icon itself because it has no desktop, so this runs in your session.
 
 ```
-dotnet run --project UsbGuard.Tray
+dotnet run --project UsbWatcher.Tray
 ```
 
 - Click the icon (or right-click, Open) for the window: **Devices** (enable/disable the selected one),
@@ -137,7 +137,7 @@ dotnet run --project UsbGuard.Tray
   device, interfaces), so they are batched into a single toast.
 - The tooltip shows the device count, or "service not running". It reconnects by itself when the service restarts.
 - Enabling/disabling needs administrator rights. When the tray app is not elevated it asks Windows for the UAC
-  prompt and runs `UsbGuard.exe cli enable|disable` elevated. It looks for that exe next to the tray app,
+  prompt and runs `UsbWatcher.exe cli enable|disable` elevated. It looks for that exe next to the tray app,
   then in `C:\UsbLogger`.
 - Only one tray instance runs at a time.
 
@@ -150,7 +150,7 @@ replace with a real id.
 ### Start at logon
 
 ```
-.\autostart.ps1            publish the tray app to %LOCALAPPDATA%\UsbGuard, register a logon task, start it now
+.\autostart.ps1            publish the tray app to %LOCALAPPDATA%\UsbWatcher, register a logon task, start it now
 .\autostart.ps1 -Remove    remove the logon task and stop the tray app
 ```
 

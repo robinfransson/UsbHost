@@ -4,13 +4,13 @@ using System.Security.Principal;
 using System.Text.RegularExpressions;
 using Microsoft.Extensions.Hosting;
 
-namespace UsbGuard;
+namespace UsbWatcher;
 
 /// <summary>
 /// Serves the CLI over a named pipe. Commands: "list", "watch", and (administrators only)
 /// "disable <id>" / "enable <id>", where id may be any unique part of a device id.
 /// </summary>
-internal sealed class UsbPipeServer(UsbState state, IUsbDeviceProvider usb, UsbActionHistory history) : BackgroundService
+internal sealed class UsbPipeServer(UsbState state, IUsbWatcher usb, UsbActionHistory history) : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {

@@ -1,4 +1,4 @@
-namespace UsbGuard;
+namespace UsbWatcher;
 
 internal static class UsbPipe
 {

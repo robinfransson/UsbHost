@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using System.Diagnostics;
 
-namespace UsbGuard.Tray;
+namespace UsbWatcher.Tray;
 
 internal enum ServiceState
 {
@@ -45,11 +45,11 @@ internal static class ServiceControl
     /// <summary>Publishes to C:\UsbLogger, registers the service and starts it.</summary>
     public static async Task<string?> InstallAsync()
     {
-        var project = FindUp(Path.Combine("UsbGuard", "UsbGuard.csproj"));
+        var project = FindUp(Path.Combine("UsbWatcher", "UsbWatcher.csproj"));
         if (project is null)
-            return "UsbGuard.csproj was not found above the tray app. Run the tray app from the repository.";
+            return "UsbWatcher.csproj was not found above the tray app. Run the tray app from the repository.";
 
-        var exe = Path.Combine(InstallDir, "UsbGuard.exe");
+        var exe = Path.Combine(InstallDir, "UsbWatcher.exe");
         var error = await RunScriptAsync(
         [
             $"dotnet publish \"{project}\" -c Release -o \"{InstallDir}\" || exit /b 1",
