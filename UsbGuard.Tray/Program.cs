@@ -1,6 +1,6 @@
 using Avalonia;
 
-namespace ConsoleApp3.Tray;
+namespace UsbGuard.Tray;
 
 internal static class Program
 {

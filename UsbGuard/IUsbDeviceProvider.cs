@@ -1,4 +1,4 @@
-namespace ConsoleApp3;
+namespace UsbGuard;
 
 /// <summary>Lists the USB devices currently attached, keyed by a stable per-device id.</summary>
 internal interface IUsbDeviceProvider

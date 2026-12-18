@@ -2,7 +2,7 @@ using System.Diagnostics;
 using System.Management;
 using System.Runtime.Versioning;
 
-namespace ConsoleApp3;
+namespace UsbGuard;
 
 [SupportedOSPlatform("windows")]
 internal sealed class WindowsUsbDeviceProvider : IUsbDeviceProvider

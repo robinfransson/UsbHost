@@ -2,7 +2,7 @@ using System.Collections.ObjectModel;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 
-namespace ConsoleApp3.Tray;
+namespace UsbGuard.Tray;
 
 public partial class MainWindow : Window
 {

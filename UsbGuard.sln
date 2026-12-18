@@ -1,8 +1,8 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsoleApp3", "ConsoleApp3\ConsoleApp3.csproj", "{D37D88BC-B9B3-49D7-ABF4-4965365EA08E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UsbGuard", "UsbGuard\UsbGuard.csproj", "{D37D88BC-B9B3-49D7-ABF4-4965365EA08E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsoleApp3.Tray", "ConsoleApp3.Tray\ConsoleApp3.Tray.csproj", "{F387F9BB-A4B0-4CA6-B442-894FFF7E7DF0}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UsbGuard.Tray", "UsbGuard.Tray\UsbGuard.Tray.csproj", "{F387F9BB-A4B0-4CA6-B442-894FFF7E7DF0}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

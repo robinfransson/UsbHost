@@ -1,4 +1,4 @@
 @echo off
 cd /d "%~dp0"
-dotnet run --project ConsoleApp3.Tray
+dotnet run --project UsbGuard.Tray
 if errorlevel 1 pause

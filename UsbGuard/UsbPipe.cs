@@ -1,4 +1,4 @@
-namespace ConsoleApp3;
+namespace UsbGuard;
 
 internal static class UsbPipe
 {

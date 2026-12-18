@@ -1,4 +1,4 @@
-﻿using ConsoleApp3;
+﻿using UsbGuard;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;

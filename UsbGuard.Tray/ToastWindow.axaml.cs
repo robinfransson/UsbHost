@@ -2,7 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Threading;
 
-namespace ConsoleApp3.Tray;
+namespace UsbGuard.Tray;
 
 /// <summary>A small always-on-top notification in the bottom-right corner that closes itself.</summary>
 public partial class ToastWindow : Window

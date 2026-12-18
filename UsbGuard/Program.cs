@@ -1,8 +1,8 @@
-using ConsoleApp3;
+using UsbGuard;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
-// `ConsoleApp3.exe cli [list|watch|...]` (no command opens a menu) talks to the running service instead of starting a new one.
+// `UsbGuard.exe cli [list|watch|...]` (no command opens a menu) talks to the running service instead of starting a new one.
 if (args is ["cli", ..])
     return await UsbCli.RunAsync(args[1..]);
 

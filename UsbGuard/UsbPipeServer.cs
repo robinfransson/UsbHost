@@ -4,7 +4,7 @@ using System.Security.Principal;
 using System.Text.RegularExpressions;
 using Microsoft.Extensions.Hosting;
 
-namespace ConsoleApp3;
+namespace UsbGuard;
 
 /// <summary>
 /// Serves the CLI over a named pipe. Commands: "list", "watch", and (administrators only)

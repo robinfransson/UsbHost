@@ -1,4 +1,4 @@
-namespace ConsoleApp3.Tray;
+namespace UsbGuard.Tray;
 
 /// <summary>One line of the service's "devices" reply: <c>id TAB description</c>.</summary>
 internal sealed record DeviceItem(string Id, string Name, string Details, bool IsDisabled)

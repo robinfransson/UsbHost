@@ -1,6 +1,6 @@
 using System.IO.Pipes;
 
-namespace ConsoleApp3.Tray;
+namespace UsbGuard.Tray;
 
 /// <summary>Talks to the UsbDeviceLogger service over its named pipe (same protocol as the CLI).</summary>
 internal sealed class UsbPipeClient

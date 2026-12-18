@@ -5,7 +5,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
 
-namespace ConsoleApp3.Tray;
+namespace UsbGuard.Tray;
 
 public partial class App : Application
 {
